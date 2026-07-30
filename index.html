@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morulaa HealthTech | Capacity Partner for Consultants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1C1C1E;
+    --ink-soft:#5B5B5E;
+    --paper:#FCFCFB;
+    --paper-dim:#F4F3F1;
+    --red:#EC1B23;
+    --red-dark:#B4141B;
+    --red-tint:#FCE9E9;
+    --line:#E6E4E0;
+    --white:#FFFFFF;
+    --green:#2F9E44;
+    --max:1180px;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'DM Sans',sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.disp{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    letter-spacing:-0.02em;
+    margin:0;
+  }
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  ::selection{background:var(--red);color:#fff;}
+
+  .progress{
+    position:fixed;top:0;left:0;height:3px;background:var(--red);
+    width:0%;z-index:100;transition:width .1s linear;
+  }
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
+  .reveal.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+    .hero-orb,.flow-arrow{animation:none !important;}
+  }
+
+  /* ---- nav ---- */
+  header{
+    position:sticky;top:0;z-index:40;
+    background:rgba(252,252,251,.92);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar{
+    max-width:var(--max);margin:0 auto;padding:12px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+  .brand img{height:30px;width:auto;}
+  nav.links{display:flex;gap:26px;font-size:13.5px;color:var(--ink-soft);}
+  nav.links a{text-decoration:none;padding:4px 0;position:relative;transition:color .2s;}
+  nav.links a::after{
+    content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--red);
+    transition:width .25s var(--ease);
+  }
+  nav.links a:hover,nav.links a.active{color:var(--ink);}
+  nav.links a:hover::after,nav.links a.active::after{width:100%;}
+  .nav-cta{
+    font-size:13px;font-weight:600;background:var(--red);color:#fff;
+    padding:10px 16px;border-radius:4px;text-decoration:none;white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--red-dark);}
+  .nav-toggle{
+    display:none;background:none;border:0;padding:8px;cursor:pointer;
+  }
+  .nav-toggle span{display:block;width:20px;height:2px;background:var(--ink);margin:4px 0;}
+  .mobile-menu{
+    display:none;flex-direction:column;gap:14px;padding:16px 28px 20px;
+    border-top:1px solid var(--line);background:var(--paper);
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{text-decoration:none;font-size:15px;color:var(--ink-soft);}
+
+  /* ---- shared ---- */
+  section{padding:36px 0;}
+  .eyebrow{
+    font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--red);margin-bottom:8px;
+  }
+  .title{font-size:clamp(28px,3.6vw,42px);line-height:1.12;max-width:18ch;}
+  .section-intro{
+    margin:8px 0 0;color:var(--ink-soft);font-size:17px;max-width:48ch;line-height:1.5;
+  }
+  .sec-head{margin-bottom:20px;}
+
+  /* ---- hero ---- */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:48px 0 56px;
+    background:
+      radial-gradient(ellipse 70% 80% at 88% 20%, rgba(236,27,35,.12), transparent 55%),
+      radial-gradient(ellipse 50% 60% at 10% 90%, rgba(28,28,30,.06), transparent 50%),
+      linear-gradient(165deg, #FCFCFB 0%, #F7F5F3 55%, #F1EEEC 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-orb{
+    position:absolute;right:-8%;top:8%;width:min(520px,55vw);height:min(520px,55vw);
+    border-radius:50%;
+    background:conic-gradient(from 210deg, rgba(236,27,35,.18), transparent 40%, rgba(28,28,30,.08), transparent 75%, rgba(236,27,35,.12));
+    animation:spin 28s linear infinite;
+    pointer-events:none;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .hero .eyebrow{margin-bottom:12px;}
+  .hero h1{
+    font-size:clamp(36px,6vw,64px);line-height:1.05;max-width:14ch;
+    margin-bottom:14px;
+  }
+  .hero h1 em{font-style:normal;color:var(--red);}
+  .hero-sub{
+    font-size:clamp(17px,2vw,20px);color:var(--ink-soft);max-width:38ch;
+    margin:0 0 24px;line-height:1.45;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:14px;font-weight:600;padding:13px 22px;border-radius:4px;
+    text-decoration:none;transition:background .2s,color .2s,border-color .2s;
+  }
+  .btn-primary{background:var(--red);color:#fff;}
+  .btn-primary:hover{background:var(--red-dark);}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink);background:var(--white);}
+  .btn-ghost:hover{border-color:var(--ink);}
+  .hero-proof{
+    margin-top:28px;padding-top:16px;border-top:1px solid var(--line);
+    display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:640px;
+  }
+  .hero-proof strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:28px;letter-spacing:-.02em;}
+  .hero-proof span{font-size:13px;color:var(--ink-soft);}
+
+  /* ---- who ---- */
+  .split-grid{
+    display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:stretch;
+  }
+  .role-panel{
+    padding:28px 26px;border:1px solid var(--line);background:var(--white);
+  }
+  .role-panel.consultant{border-radius:8px 0 0 8px;}
+  .role-panel.morulaa{
+    border-radius:0 8px 8px 0;
+    background:var(--ink);color:#fff;border-color:var(--ink);
+  }
+  .role-panel .role-label{
+    font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .role-panel.consultant .role-label{color:var(--ink-soft);}
+  .role-panel.morulaa .role-label{color:rgba(255,255,255,.55);}
+  .role-panel h3{font-size:24px;margin-bottom:16px;}
+  .role-panel.morulaa h3{color:#fff;}
+  .role-panel ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+  .role-panel li{
+    display:flex;gap:12px;align-items:flex-start;
+    font-size:15px;line-height:1.4;
+  }
+  .role-panel li::before{
+    content:"";flex-shrink:0;width:8px;height:8px;margin-top:6px;border-radius:50%;
+    background:var(--red);
+  }
+  .role-panel.morulaa li{color:rgba(255,255,255,.88);}
+  .role-bridge{
+    display:flex;align-items:center;justify-content:center;
+    width:72px;position:relative;z-index:1;
+  }
+  .role-bridge .pill{
+    width:56px;height:56px;border-radius:50%;
+    background:var(--red);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;font-weight:700;letter-spacing:.04em;text-align:center;
+    box-shadow:0 8px 24px rgba(236,27,35,.35);
+  }
+
+  /* ---- flow ---- */
+  .flow{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;
+  }
+  .flow-step{
+    position:relative;padding:20px 18px 20px 0;
+  }
+  .flow-step:not(:last-child)::after{
+    content:"";position:absolute;top:36px;right:8px;left:56px;height:2px;
+    background:linear-gradient(90deg,var(--red),var(--line));
+  }
+  .flow-num{
+    width:40px;height:40px;border-radius:50%;
+    background:var(--red);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;
+    margin-bottom:12px;position:relative;z-index:1;
+  }
+  .flow-step h3{font-size:18px;margin-bottom:8px;}
+  .flow-step p{margin:0;font-size:14px;color:var(--ink-soft);max-width:22ch;}
+  .flow-owner{
+    display:inline-block;margin-top:12px;font-size:11px;font-weight:600;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--red);
+  }
+  .flow-step:nth-child(2) .flow-owner,
+  .flow-step:nth-child(3) .flow-owner{color:var(--ink-soft);}
+
+  /* ---- engage ---- */
+  .engage-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+  }
+  .engage-card{
+    padding:22px 20px;border:1px solid var(--line);border-radius:8px;background:var(--white);
+  }
+  .engage-card .n{
+    font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;
+    color:var(--red);letter-spacing:.08em;margin-bottom:12px;
+  }
+  .engage-card h3{font-size:20px;margin-bottom:10px;line-height:1.2;}
+  .engage-card p{margin:0;font-size:14px;color:var(--ink-soft);line-height:1.45;}
+  .scope-block{margin-top:18px;}
+  .scope-block .label{
+    font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-soft);margin-bottom:10px;
+  }
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font-size:13px;padding:9px 14px;border-radius:4px;
+    background:var(--white);border:1px solid var(--line);color:var(--ink);
+  }
+  .engage-note{
+    margin-top:16px;padding:12px 16px;border-left:3px solid var(--red);
+    background:var(--white);font-size:15px;color:var(--ink-soft);max-width:62ch;line-height:1.45;
+  }
+  .engage-note strong{color:var(--ink);font-weight:600;}
+
+  /* ---- proof ---- */
+  .cases{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+  }
+  .case{
+    padding:22px;border:1px solid var(--line);border-radius:8px;background:var(--white);
+    display:flex;flex-direction:column;
+  }
+  .case .tag{
+    font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--red);margin-bottom:10px;
+  }
+  .case h3{font-size:18px;margin-bottom:8px;max-width:28ch;line-height:1.25;}
+  .case p{margin:0;font-size:14px;color:var(--ink-soft);line-height:1.5;}
+  .case .outcome{
+    margin-top:auto;padding-top:12px;border-top:1px solid var(--line);
+    font-size:14px;font-weight:600;color:var(--ink);line-height:1.4;
+  }
+
+  /* ---- cta ---- */
+  .cta-section{
+    padding:40px 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 100% 0%, rgba(236,27,35,.1), transparent 50%),
+      var(--paper-dim);
+    border-top:1px solid var(--line);
+  }
+  .cta-section h2{font-size:clamp(32px,4.5vw,48px);max-width:14ch;margin-bottom:10px;}
+  .cta-section .section-intro{margin-bottom:16px;}
+  .contact-row{display:flex;flex-wrap:wrap;gap:28px;align-items:center;}
+  .contact-row a{text-decoration:none;font-weight:600;font-size:15px;}
+  .contact-row a:hover{color:var(--red);}
+  footer{
+    padding:18px 0 28px;border-top:1px solid var(--line);
+    font-size:13px;color:var(--ink-soft);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  }
+
+  .to-top{
+    position:fixed;right:20px;bottom:20px;width:42px;height:42px;
+    border-radius:50%;border:1px solid var(--line);background:var(--white);
+    cursor:pointer;font-size:16px;opacity:0;pointer-events:none;
+    transition:opacity .25s,background .2s;z-index:30;
+  }
+  .to-top.show{opacity:1;pointer-events:auto;}
+  .to-top:hover{background:var(--red);color:#fff;border-color:var(--red);}
+
+  @media (max-width:1100px){
+    .cases{grid-template-columns:1fr;}
+    .engage-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:900px){
+    nav.links,.nav-cta{display:none;}
+    .nav-toggle{display:block;}
+    .hero-proof{grid-template-columns:1fr;gap:16px;}
+    .split-grid{grid-template-columns:1fr;}
+    .role-panel.consultant{border-radius:8px 8px 0 0;}
+    .role-panel.morulaa{border-radius:0 0 8px 8px;}
+    .role-bridge{width:100%;height:56px;}
+    .flow{grid-template-columns:1fr 1fr;gap:24px;}
+    .flow-step:not(:last-child)::after{display:none;}
+    .cases{grid-template-columns:1fr;}
+  }
+  @media (max-width:560px){
+    section{padding:28px 0;}
+    .flow{grid-template-columns:1fr;}
+    .hero{padding:40px 0 48px;}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progressBar"></div>
+
+<header>
+  <div class="navbar">
+    <a class="brand" href="#top"><img style="width: 120px; height: 50px;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRf56_Qc_kfDkZ23ghuUtal55MqyUgPnNWxrnDPqUsbWw&s=10" alt="Morulaa HealthTech"></a>
+    <nav class="links" id="navLinks">
+      <a href="#model">Partnership</a>
+      <a href="#flow">How it works</a>
+      <a href="#engage">Flexible scope</a>
+      <a href="#proof">Case studies</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Talk to us</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#model">Partnership</a>
+    <a href="#flow">How it works</a>
+    <a href="#engage">Flexible scope</a>
+    <a href="#proof">Case studies</a>
+    <a href="#contact">Talk to us</a>
+  </div>
+</header>
+
+<!-- 1 HERO -->
+<section class="hero" id="top">
+  <div class="hero-orb" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow reveal">QA / RA capacity partnership</p>
+    <h1 class="reveal">Consultants strategize.<br><em>Morulaa executes.</em></h1>
+    <p class="hero-sub reveal">You keep the client relationship and final sign-off. Plug in Morulaa as your capacity partner for a project, a specialist file, or a market, only when you need us.</p>
+    <div class="hero-actions reveal">
+      <a class="btn btn-primary" href="#model">See the model</a>
+      <a class="btn btn-ghost" href="#contact">Start a conversation</a>
+    </div>
+    <div class="hero-proof reveal">
+      <div><strong>Project-based</strong><span>No full-time lock-in</span></div>
+      <div><strong>File-level</strong><span>CER, BER, GSPR, 510(k)…</span></div>
+      <div><strong>You sign off</strong><span>Strategy stays with your firm</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 WHO DOES WHAT -->
+<section id="model">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">01 · Partnership</p>
+      <h2 class="title">A clean division of labor</h2>
+      <p class="section-intro">Your firm owns strategy and trust. Morulaa is the capacity partner for the technical volume that would burn senior hours.</p>
+    </div>
+    <div class="split-grid reveal">
+      <div class="role-panel consultant">
+        <p class="role-label">Consulting firm</p>
+        <h3>You own</h3>
+        <ul>
+          <li>Client relationship &amp; senior strategy</li>
+          <li>Methodology, templates &amp; final review</li>
+          <li>Regulatory sign-off &amp; submission</li>
+        </ul>
+      </div>
+      <div class="role-bridge" aria-hidden="true"><div class="pill">+</div></div>
+      <div class="role-panel morulaa">
+        <p class="role-label">Capacity partner</p>
+        <h3>Morulaa executes</h3>
+        <ul>
+          <li>Gap analysis, mapping &amp; dossier drafting</li>
+          <li>Multi-SKU replication &amp; literature pulls</li>
+          <li>Portal logistics &amp; evidence packs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 HOW IT WORKS -->
+<section id="flow" style="background:var(--paper-dim);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">02 · Engagement</p>
+      <h2 class="title">How every project runs</h2>
+      <p class="section-intro">Four steps. Sign-off never leaves your firm.</p>
+    </div>
+    <div class="flow reveal">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <h3>Brief</h3>
+        <p>You lock scope, templates, deadlines, and sign-off rules.</p>
+        <span class="flow-owner">You</span>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <h3>Execute</h3>
+        <p>Morulaa runs gaps, dossiers, mapping, and multi-SKU work.</p>
+        <span class="flow-owner">Morulaa</span>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <h3>Verify</h3>
+        <p>Internal RA/QA checks until files are submission-ready.</p>
+        <span class="flow-owner">Morulaa</span>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <h3>You sign off</h3>
+        <p>Senior consultant reviews, approves, and delivers to client.</p>
+        <span class="flow-owner">You</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 FLEXIBLE ENGAGEMENT -->
+<section id="engage" style="padding-bottom:28px;">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">03 · Flexible scope</p>
+      <h2 class="title">No full-time commitment. Plug in as needed.</h2>
+      <p class="section-intro">You do not hand us the whole practice. Engage for a project, or only for specialised files inside a project.</p>
+    </div>
+    <div class="engage-grid reveal">
+      <div class="engage-card">
+        <div class="n">01</div>
+        <h3>Whole project</h3>
+        <p>Bring us in for a full engagement end-to-end as your capacity partner, under your sign-off.</p>
+      </div>
+      <div class="engage-card">
+        <div class="n">02</div>
+        <h3>Specialist files only</h3>
+        <p>Keep strategy and most of the work. Bring us in only for the files that are blocking capacity.</p>
+      </div>
+      <div class="engage-card">
+        <div class="n">03</div>
+        <h3>Specific markets</h3>
+        <p>Need coverage for selected international filings? Plug us in for those markets alone.</p>
+      </div>
+    </div>
+    <div class="scope-block reveal">
+      <p class="label">Examples of capacity support</p>
+      <div class="chip-row">
+        <span class="chip">Clinical Evaluation Report (CER)</span>
+        <span class="chip">Biological Evaluation Report (BER)</span>
+        <span class="chip">Technical file</span>
+        <span class="chip">GSPR checklist</span>
+        <span class="chip">510(k) submission</span>
+        <span class="chip">International market dossiers</span>
+      </div>
+    </div>
+    <p class="engage-note reveal"><strong>No long-term lock-in.</strong> Morulaa is a capacity partner, not a permanent embed. Use us when the brief needs volume, then stop.</p>
+  </div>
+</section>
+
+<!-- 5 CASE STUDIES -->
+<section id="proof" style="background:var(--paper-dim);border-top:1px solid var(--line);padding-top:28px;">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">04 · Sample case studies</p>
+      <h2 class="title">Where consulting firms plug us in</h2>
+      <p class="section-intro">Sample engagements only. The consulting firm kept the client and the strategy; Morulaa stepped in as capacity partner for the documentation volume.</p>
+    </div>
+    <div class="cases reveal">
+      <article class="case">
+        <p class="tag">Class I · Spectacle frames · CER</p>
+        <h3>CER cover while the specialist was away</h3>
+        <p>A long-term client needed a Clinical Evaluation Report for Class I self-certified spectacle frames. The consulting firm had higher-priority projects and their CER specialist was on holiday, and saying no was not an option.</p>
+        <p class="outcome">They kept the rest of the technical file. Morulaa delivered the CER as capacity partner so the client relationship stayed intact.</p>
+      </article>
+      <article class="case">
+        <p class="tag">IVD · 200+ SKUs</p>
+        <h3>Strategy stays in-house. Volume goes to Morulaa.</h3>
+        <p>An IVD manufacturer brought 200+ SKUs. The consultant had a 30-person team, but could not put the full bench on documentation. Once core sample files were set per product family, the remaining tech files were largely the same structure.</p>
+        <p class="outcome">The partner owned strategy and client leadership. Morulaa scaled the copy-adapt documentation across the portfolio.</p>
+      </article>
+      <article class="case">
+        <p class="tag">Notified Body · Gap audit</p>
+        <h3>NC backlog after the team had moved on</h3>
+        <p>Gaps were known before submission, but the customer insisted on filing anyway. When the Notified Body returned a large set of nonconformities, the original team had already moved to other projects.</p>
+        <p class="outcome">The consultant brought Morulaa in as capacity partner to close the NC documentation without restarting their other engagements.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6 CTA -->
+<section class="cta-section" id="contact">
+  <div class="wrap">
+    <p class="eyebrow reveal">Get in touch</p>
+    <h2 class="reveal">Ready to plug us into your next brief?</h2>
+    <p class="section-intro reveal">Project-wide or a single specialist file. Engage Morulaa as your capacity partner only when you need us.</p>
+    <div class="hero-actions reveal">
+      <a class="btn btn-primary" href="mailto:admin@morulaa.com">admin@morulaa.com</a>
+      <a class="btn btn-ghost" href="https://www.morulaa.com" target="_blank" rel="noopener">www.morulaa.com</a>
+    </div>
+    <div class="contact-row reveal" style="margin-top:18px;">
+      <a href="tel:+914442183366">+91-44-42183366</a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>© 2026 Morulaa HealthTech · Capacity Partner for Consultants</span>
+  <span>Your strategy. Our capacity.</span>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+(function(){
+  const progress = document.getElementById('progressBar');
+  const toTop = document.getElementById('toTop');
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const navLinks = document.querySelectorAll('#navLinks a, #mobileMenu a');
+
+  function onScroll(){
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    progress.style.width = max > 0 ? ((h.scrollTop / max) * 100) + '%' : '0%';
+    toTop.classList.toggle('show', h.scrollTop > 500);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+  navToggle.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  // active nav
+  const sections = ['model','flow','engage','proof','contact'].map(id => document.getElementById(id)).filter(Boolean);
+  const ioNav = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(!e.isIntersecting) return;
+      const id = e.target.id;
+      document.querySelectorAll('#navLinks a').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+      });
+    });
+  }, {rootMargin:'-40% 0px -50% 0px', threshold:0});
+  sections.forEach(s => ioNav.observe(s));
+
+  // reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const ioReveal = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); ioReveal.unobserve(e.target);} });
+  }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+  reveals.forEach(el => ioReveal.observe(el));
+})();
+</script>
+</body>
+</html>
